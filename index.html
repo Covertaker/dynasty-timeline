@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#a8322d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="朝代时间轴">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<title>中国古代朝代时间轴 · 初一历史暑假作业</title>
+<style>
+/* ============ 设计令牌 ============ */
+:root{
+  --paper:#f6f1e7;
+  --paper-deep:#eee5d2;
+  --card:#fbf7ee;
+  --ink:#2b2723;
+  --ink-soft:#6f6457;
+  --line:#ddd2bc;
+  --cinnabar:#a8322d;
+  --cinnabar-deep:#8a2a25;
+  --teal:#2d6a6a;
+  --teal-deep:#245452;
+  --clay:#8a7b63;
+  --clay-deep:#6f6250;
+  --gold:#b8893a;
+  --serif:"Noto Serif SC","Songti SC","STSong","SimSun",serif;
+  --sans:"PingFang SC","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;
+  --shadow:0 1px 3px rgba(43,39,35,.12),0 4px 14px rgba(43,39,35,.08);
+  --r:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+html{-webkit-text-size-adjust:100%;}
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:16px;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+button{font-family:inherit;color:inherit;}
+.no-scroll{overflow:hidden;}
+
+/* ============ 顶栏 ============ */
+header{
+  position:sticky;top:0;z-index:30;
+  display:flex;align-items:center;gap:10px;
+  padding:10px max(14px,env(safe-area-inset-left)) 10px;
+  background:rgba(246,241,231,.92);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.brand{display:flex;align-items:center;gap:8px;min-width:0;}
+.brand-seal{
+  flex:0 0 auto;width:30px;height:30px;border-radius:6px;
+  background:var(--cinnabar);color:#fff;
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--serif);font-size:15px;font-weight:700;
+}
+.brand-title{
+  font-family:var(--serif);font-size:16px;font-weight:700;letter-spacing:1px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.brand-sub{display:block;font-family:var(--sans);font-size:10.5px;color:var(--ink-soft);font-weight:400;letter-spacing:0;}
+.spacer{flex:1;}
+.btn{
+  flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;
+  border:1px solid var(--cinnabar);background:var(--cinnabar);color:#fff;
+  border-radius:999px;padding:7px 14px;font-size:13px;font-weight:600;cursor:pointer;
+  transition:transform .12s ease,background .12s ease;
+}
+.btn:active{transform:scale(.96);}
+
+/* ============ 主体 ============ */
+main{max-width:1080px;margin:0 auto;padding:18px 14px 40px;}
+
+/* Hero */
+.hero{text-align:center;padding:26px 4px 8px;}
+.hero-eyebrow{
+  display:inline-block;font-size:12px;letter-spacing:3px;color:var(--gold);
+  border:1px solid var(--gold);border-radius:999px;padding:3px 14px;margin-bottom:14px;
+}
+.hero h1{
+  font-family:var(--serif);font-size:clamp(26px,6.4vw,40px);font-weight:800;
+  letter-spacing:2px;color:var(--ink);
+}
+.hero h1 em{font-style:normal;color:var(--cinnabar);}
+.hero-sub{margin-top:8px;color:var(--ink-soft);font-size:14px;}
+.hero-sub b{color:var(--ink);}
+
+/* 朝代歌 */
+.ge-card{
+  max-width:640px;margin:20px auto 0;background:var(--card);
+  border:1px solid var(--line);border-radius:var(--r);
+  padding:18px 20px;box-shadow:var(--shadow);position:relative;
+}
+.ge-card::before{
+  content:"朝代歌";position:absolute;top:-11px;left:18px;
+  background:var(--cinnabar);color:#fff;font-family:var(--serif);
+  font-size:12px;padding:2px 12px;border-radius:999px;letter-spacing:2px;
+}
+.ge-lines{
+  font-family:var(--serif);font-size:16px;line-height:2;text-align:center;color:var(--ink);
+}
+.ge-lines b{color:var(--cinnabar);font-weight:700;}
+.ge-note{text-align:center;font-size:12px;color:var(--ink-soft);margin-top:4px;}
+
+/* 作业要求 */
+.reqs{max-width:640px;margin:18px auto 0;text-align:left;}
+.reqs-title{font-family:var(--serif);font-weight:700;font-size:15px;margin-bottom:8px;color:var(--ink);}
+.reqs-title::before{content:"◆ ";color:var(--cinnabar);}
+.reqs li{
+  list-style:none;position:relative;padding-left:26px;margin:7px 0;font-size:14px;color:var(--ink-soft);
+}
+.reqs li::before{
+  content:"✔";position:absolute;left:0;top:0;
+  width:18px;height:18px;border-radius:50%;background:var(--cinnabar);color:#fff;
+  font-size:11px;display:flex;align-items:center;justify-content:center;line-height:1;
+}
+
+/* 作者 */
+.author{
+  max-width:640px;margin:18px auto 0;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;
+}
+.author-item{font-size:13px;color:var(--ink-soft);display:flex;align-items:center;gap:4px;}
+.author-item b{
+  font-family:var(--serif);font-size:14px;color:var(--ink);font-weight:600;
+  border-bottom:1.5px dashed var(--clay);padding:2px 10px;
+}
+
+/* 图例 */
+.legend{max-width:640px;margin:20px auto 0;}
+.legend-title{font-family:var(--serif);font-weight:700;font-size:15px;margin-bottom:8px;}
+.legend-title::before{content:"◆ ";color:var(--cinnabar);}
+.legend-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;}
+.legend-item{
+  display:flex;align-items:center;gap:9px;background:var(--card);
+  border:1px solid var(--line);border-radius:10px;padding:8px 11px;font-size:12.5px;color:var(--ink-soft);
+}
+.swatch{flex:0 0 auto;width:16px;height:16px;border-radius:5px;border:1px solid rgba(0,0,0,.1);}
+.sw-u{background:linear-gradient(135deg,#b4503f,#96342a);}
+.sw-um{background:linear-gradient(135deg,#8c3f2e,#6e2f22);}
+.sw-e{background:linear-gradient(135deg,#3a7f7a,#2a5c58);}
+.sw-t{background:linear-gradient(135deg,#9c8f7a,#7f7260);}
+
+/* ============ 时代导航 ============ */
+.era-nav{
+  position:sticky;top:51px;z-index:25;
+  display:flex;gap:8px;overflow-x:auto;padding:12px 2px;
+  -webkit-overflow-scrolling:touch;scrollbar-width:none;
+  background:linear-gradient(var(--paper) 75%,rgba(246,241,231,0));
+}
+.era-nav::-webkit-scrollbar{display:none;}
+.chip{
+  flex:0 0 auto;border:1px solid var(--line);background:var(--card);color:var(--ink);
+  border-radius:999px;padding:7px 15px;font-size:13px;cursor:pointer;white-space:nowrap;
+  transition:all .15s ease;
+}
+.chip:active{transform:scale(.95);}
+.chip.active{background:var(--ink);color:var(--paper);border-color:var(--ink);}
+
+/* ============ 时间轴 ============ */
+.tl-section{margin-top:6px;position:relative;}
+.tl-hint{text-align:center;font-size:12px;color:var(--clay);margin-bottom:8px;letter-spacing:1px;}
+.timeline-scroll{
+  overflow-x:auto;overflow-y:hidden;padding:10px 4px 16px;
+  -webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:var(--clay) transparent;
+  border-radius:var(--r);
+}
+.timeline-track{display:inline-flex;align-items:stretch;gap:14px;min-height:148px;}
+.era-band{
+  display:flex;align-items:stretch;background:var(--card);
+  border:1px solid var(--line);border-radius:var(--r);overflow:hidden;
+  box-shadow:var(--shadow);
+}
+.era-band-label{
+  writing-mode:vertical-rl;text-orientation:upright;
+  display:flex;align-items:center;gap:5px;padding:10px 7px;
+  background:var(--ink);color:var(--paper);
+}
+.era-name{font-family:var(--serif);font-size:16.5px;font-weight:700;letter-spacing:2px;}
+.era-years{font-family:var(--sans);font-size:10px;color:var(--gold);}
+.era-band-body{display:flex;gap:6px;padding:8px;}
+.seg{
+  flex:0 0 auto;display:flex;flex-direction:column;justify-content:space-between;
+  border:none;border-radius:9px;padding:9px 8px;color:#fff;cursor:pointer;
+  text-align:left;transition:transform .12s ease,filter .12s ease;
+  box-shadow:inset 0 -14px 20px rgba(0,0,0,.14);
+}
+.seg:active{transform:scale(.96);}
+.seg:focus-visible{outline:2px solid var(--gold);outline-offset:1px;}
+.seg-unified{background:linear-gradient(160deg,#b4503f,#96342a);}
+.seg-unified-min{background:linear-gradient(160deg,#96503a,#6f2f22);}
+.seg-ethnic{background:linear-gradient(160deg,#3a7f7a,#2a5c58);}
+.seg-transition{background:linear-gradient(160deg,#9c8f7a,#7f7260);}
+.seg-kind{
+  align-self:flex-start;font-family:var(--sans);font-size:9.5px;letter-spacing:1px;
+  background:rgba(255,255,255,.22);border-radius:999px;padding:1px 7px;font-weight:600;
+}
+.seg-name{font-family:var(--serif);font-size:clamp(17px,3.6vw,22px);font-weight:700;letter-spacing:1px;line-height:1.25;}
+.seg-name .star{color:#ffd98a;}
+.seg-years{font-size:10.5px;opacity:.92;letter-spacing:.3px;}
+.seg-ach{
+  font-size:11px;opacity:.95;line-height:1.35;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+  border-top:1px dashed rgba(255,255,255,.35);padding-top:5px;
+}
+.scroll-arrow{
+  position:absolute;top:50%;transform:translateY(-50%);z-index:5;
+  width:38px;height:38px;border-radius:50%;border:1px solid var(--line);
+  background:rgba(251,247,238,.92);color:var(--ink);font-size:17px;cursor:pointer;
+  box-shadow:var(--shadow);display:none;
+}
+.scroll-arrow.left{left:6px;}
+.scroll-arrow.right{right:6px;}
+@media(min-width:720px){.scroll-arrow{display:flex;align-items:center;justify-content:center;}}
+
+/* ============ 时代特征 ============ */
+.features{margin-top:26px;}
+.features-title{
+  font-family:var(--serif);font-size:20px;font-weight:800;letter-spacing:2px;text-align:center;
+  margin-bottom:4px;
+}
+.features-title span{color:var(--cinnabar);}
+.features-sub{text-align:center;font-size:12.5px;color:var(--ink-soft);margin-bottom:16px;}
+.feat-grid{display:grid;grid-template-columns:1fr;gap:12px;}
+@media(min-width:720px){.feat-grid{grid-template-columns:repeat(2,1fr);}}
+.feat-card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--r);
+  padding:16px 18px;box-shadow:var(--shadow);position:relative;overflow:hidden;
+}
+.feat-card::before{
+  content:"";position:absolute;left:0;top:0;bottom:0;width:4px;
+  background:var(--cinnabar);
+}
+.feat-num{
+  font-family:var(--serif);font-size:12px;color:var(--gold);letter-spacing:2px;
+}
+.feat-head{display:flex;align-items:baseline;gap:10px;margin:2px 0 6px;flex-wrap:wrap;}
+.feat-name{font-family:var(--serif);font-size:19px;font-weight:700;}
+.feat-span{font-size:12px;color:var(--ink-soft);}
+.feat-feature{font-weight:700;font-size:14px;color:var(--cinnabar-deep);margin-bottom:6px;}
+.feat-detail{font-size:13.5px;color:var(--ink-soft);line-height:1.75;}
+.feat-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;}
+.feat-chip{
+  font-size:11.5px;color:#fff;border-radius:999px;padding:2px 10px;
+}
+.fc-u{background:linear-gradient(135deg,#b4503f,#96342a);}
+.fc-um{background:linear-gradient(135deg,#96503a,#6f2f22);}
+.fc-e{background:linear-gradient(135deg,#3a7f7a,#2a5c58);}
+.fc-t{background:linear-gradient(135deg,#9c8f7a,#7f7260);}
+
+/* ============ Footer ============ */
+footer{
+  border-top:1px solid var(--line);margin-top:34px;padding:20px 16px 30px;
+  color:var(--ink-soft);font-size:12.5px;line-height:1.9;max-width:1080px;margin-left:auto;margin-right:auto;
+}
+footer h3{font-family:var(--serif);font-size:14px;color:var(--ink);margin-bottom:6px;}
+footer .how li{margin-left:18px;}
+
+/* ============ 详情抽屉 ============ */
+.drawer-backdrop{
+  position:fixed;inset:0;z-index:50;background:rgba(30,26,22,.45);
+  opacity:0;visibility:hidden;transition:opacity .25s ease,visibility .25s ease;
+}
+.drawer-backdrop.open{opacity:1;visibility:visible;}
+.drawer{
+  position:fixed;left:0;right:0;bottom:0;z-index:60;
+  max-width:640px;margin:0 auto;
+  background:var(--card);border-radius:20px 20px 0 0;
+  box-shadow:0 -6px 40px rgba(0,0,0,.22);
+  transform:translateY(102%);transition:transform .3s cubic-bezier(.22,.9,.3,1);
+  max-height:88vh;overflow-y:auto;
+  padding:18px 20px calc(26px + env(safe-area-inset-bottom));
+  -webkit-overflow-scrolling:touch;
+}
+.drawer.open{transform:translateY(0);}
+.drawer-grip{
+  width:44px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 14px;
+}
+.drawer-close{
+  position:absolute;top:12px;right:14px;width:32px;height:32px;border-radius:50%;
+  border:1px solid var(--line);background:var(--paper);color:var(--ink);font-size:17px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;line-height:1;
+}
+.dw-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;padding-right:40px;}
+.dw-name{font-family:var(--serif);font-size:30px;font-weight:800;letter-spacing:2px;}
+.dw-badge{font-size:11px;color:#fff;border-radius:999px;padding:2px 10px;font-weight:600;letter-spacing:1px;}
+.badge-unified{background:var(--cinnabar);}
+.badge-unified-min{background:linear-gradient(135deg,#96503a,#6f2f22);}
+.badge-ethnic{background:var(--teal);}
+.badge-transition{background:var(--clay);}
+.dw-years{font-size:13px;color:var(--ink-soft);}
+.dw-era{font-size:12.5px;color:var(--gold);margin-top:2px;}
+.dw-block{margin-top:18px;}
+.dw-block h4{
+  font-family:var(--serif);font-size:14px;letter-spacing:2px;color:var(--cinnabar-deep);
+  margin-bottom:8px;display:flex;align-items:center;gap:8px;
+}
+.dw-block h4::after{content:"";flex:1;height:1px;background:var(--line);}
+.ruler-row{display:flex;gap:12px;margin:9px 0;}
+.ruler-tag{
+  flex:0 0 auto;width:40px;height:40px;border-radius:10px;display:flex;
+  align-items:center;justify-content:center;font-family:var(--serif);font-size:14px;color:#fff;
+}
+.ruler-tag.founder{background:var(--cinnabar);}
+.ruler-tag.last{background:var(--ink);}
+.ruler-row b{font-family:var(--serif);font-size:16px;}
+.ruler-row p{font-size:13px;color:var(--ink-soft);line-height:1.6;}
+.ach-card{
+  background:linear-gradient(160deg,#fff7ec,#f7ead2);border:1px solid #e6cf9f;
+  border-left:4px solid var(--gold);border-radius:12px;padding:13px 15px;
+}
+.ach-card b{font-family:var(--serif);font-size:18px;color:var(--cinnabar-deep);}
+.ach-card p{font-size:13.5px;color:var(--ink);margin-top:4px;line-height:1.7;}
+.dw-feature{font-size:14.5px;font-weight:700;color:var(--ink);}
+.dw-detail{font-size:13px;color:var(--ink-soft);margin-top:4px;line-height:1.7;}
+.alt-list{list-style:none;display:flex;flex-direction:column;gap:6px;}
+.alt-list li{
+  position:relative;padding:7px 12px 7px 30px;background:var(--paper);
+  border-radius:9px;font-size:13px;color:var(--ink);line-height:1.5;
+}
+.alt-list li::before{
+  content:"◆";position:absolute;left:12px;top:7px;color:var(--gold);font-size:11px;
+}
+.fun p{font-size:13.5px;color:var(--ink-soft);line-height:1.7;background:var(--paper);border-radius:10px;padding:11px 13px;}
+
+/* ============ 打印区（屏幕隐藏） ============ */
+.print-only{display:none;}
+
+/* ============ 动效偏好 ============ */
+@media(prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important;scroll-behavior:auto!important;}
+}
+
+/* ============ 打印样式 ============ */
+@media print{
+  @page{size:A4 portrait;margin:12mm;}
+  body{background:#fff;font-size:12px;color:#000;line-height:1.5;}
+  header,main,.era-nav,.timeline-scroll,.scroll-arrow,.drawer,.drawer-backdrop,
+  footer,.tl-hint,.hero,.author,.legend,.ge-card,.reqs,.features{display:none!important;}
+  .print-only{display:block!important;}
+  .print-only *{color:#000;}
+  .p-cover{text-align:center;border:2px solid #000;border-radius:10px;padding:30px 26px;margin-bottom:16px;}
+  .p-cover h1{font-family:var(--serif);font-size:26px;letter-spacing:3px;margin:8px 0;}
+  .p-cover .p-eyebrow{font-size:11px;letter-spacing:3px;color:#333;}
+  .p-cover .p-meta{margin-top:14px;font-size:13px;display:flex;justify-content:center;gap:28px;}
+  .p-ge{font-family:var(--serif);font-size:13px;line-height:2;margin-top:16px;}
+  .p-req{font-size:12px;text-align:left;margin:14px auto 0;max-width:420px;color:#222;}
+  .p-req li{margin:2px 0;}
+  .p-title{font-family:var(--serif);font-size:17px;font-weight:700;letter-spacing:2px;margin:18px 0 8px;border-bottom:2px solid #000;padding-bottom:4px;}
+  .p-legend{display:flex;gap:16px;flex-wrap:wrap;font-size:11px;margin:8px 0;}
+  .p-legend .sw{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:4px;border:1px solid #999;}
+  table{width:100%;border-collapse:collapse;font-size:10.5px;page-break-inside:auto;}
+  th,td{border:1px solid #444;padding:4px 5px;text-align:left;vertical-align:top;}
+  th{background:#eee;font-weight:700;}
+  tr{page-break-inside:avoid;}
+  .td-u{border-left:4px solid #a8322d;}
+  .td-um{border-left:4px solid #7a3527;}
+  .td-e{border-left:4px solid #2d6a6a;}
+  .td-t{border-left:4px solid #8a7b63;}
+  .p-note{font-size:10px;color:#444;margin-top:14px;line-height:1.6;}
+  .pb{page-break-before:always;break-before:page;}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <div class="brand-seal">史</div>
+    <div class="brand-title">中国古代朝代时间轴<span class="brand-sub">夏商周 — 清 · 初一历史</span></div>
+  </div>
+  <div class="spacer"></div>
+  <button class="btn" id="printBtn" type="button">🖨 打印 / 导出 PDF</button>
+</header>
+
+<main>
+  <section class="hero">
+    <span class="hero-eyebrow">初一历史暑假作业 · 互动版</span>
+    <h1>华夏五千年<em>·</em>一轴览尽</h1>
+    <p class="hero-sub"><b>中国朝代时间轴</b>（夏商周 — 清）· 点按色块查看每个朝代</p>
+
+    <div class="ge-card">
+      <div class="ge-lines">
+        夏商与西周，<b>东周分两段</b>；<br>
+        春秋和战国，<b>一统秦两汉</b>；<br>
+        三分魏蜀吴，<b>两晋前后延</b>；<br>
+        南北朝并立，<b>隋唐五代传</b>；<br>
+        宋元明清后，<b>皇朝至此完</b>。
+      </div>
+    </div>
+
+    <ul class="reqs">
+      <li class="reqs-title" style="list-style:none;">本次作业要求</li>
+      <li>标注起止年份、开国 / 亡国君主</li>
+      <li>每个朝代配 1 个标志性成就</li>
+      <li>色彩区分民族政权与统一王朝</li>
+      <li>附每一时期的时代特征</li>
+    </ul>
+
+    <div class="author">
+      <span class="author-item">作者：<b id="authorName">陈涵润</b></span>
+      <span class="author-item">班级：<b id="authorClass">初一（1）班</b></span>
+    </div>
+
+    <div class="legend">
+      <p class="legend-title">色彩图例（民族政权 vs 统一王朝）</p>
+      <div class="legend-grid">
+        <div class="legend-item"><span class="swatch sw-u"></span>统一王朝（汉族为主）</div>
+        <div class="legend-item"><span class="swatch sw-um"></span>统一王朝·少数民族建立 ★</div>
+        <div class="legend-item"><span class="swatch sw-e"></span>民族政权（与中原并立）</div>
+        <div class="legend-item"><span class="swatch sw-t"></span>分裂 · 过渡时期</div>
+      </div>
+    </div>
+  </section>
+
+  <nav class="era-nav" id="eraNav" aria-label="时代导航"></nav>
+
+  <section class="tl-section" aria-label="朝代时间轴">
+    <p class="tl-hint">—— 左右滑动查看 · 点按色块查看详情 ——</p>
+    <div class="timeline-scroll" id="timelineScroll">
+      <div class="timeline-track" id="timelineTrack"></div>
+    </div>
+    <button class="scroll-arrow left" id="arrowLeft" type="button" aria-label="向左">‹</button>
+    <button class="scroll-arrow right" id="arrowRight" type="button" aria-label="向右">›</button>
+  </section>
+
+  <section class="features" aria-label="时代特征">
+    <h2 class="features-title">每一时期的<span>时代特征</span></h2>
+    <p class="features-sub">按历史阶段划分 · 七段式总览（对应部编版教材单元结构）</p>
+    <div class="feat-grid" id="featGrid"></div>
+  </section>
+</main>
+
+<footer>
+  <h3>软件使用事项</h3>
+  <ul class="how">
+    <li>· 打开：把本文件发送到手机（微信 / 隔空投送），用浏览器打开即可，无需联网。</li>
+    <li>· 浏览：左右滑动时间轴查看各朝代，点按色块弹出详情（起止年份 / 开国·亡国君主 / 标志性成就）。</li>
+    <li>· 跳转：顶部「时代」导航可直达某一时期；页面下方是各时期时代特征总览。</li>
+    <li>· 提交：点右上角「打印 / 导出 PDF」，在打印界面选择「存储为 PDF」，即可生成作业文档。</li>
+  </ul>
+  <h3 style="margin-top:14px;">史实依据</h3>
+  <p>内容依据教育部统编《中国历史》（七年级）教材口径编写，年代采用学界通行说法（如夏约前2070年、商约前1600年）。历史年代存在不同考订，以老师课堂所讲为准。</p>
+</footer>
+
+<!-- 详情抽屉 -->
+<div class="drawer-backdrop" id="drawerBackdrop"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="朝代详情">
+  <div class="drawer-grip"></div>
+  <button class="drawer-close" id="drawerClose" type="button" aria-label="关闭">×</button>
+  <div id="drawerBody"></div>
+</aside>
+
+<!-- 打印文档（仅打印时显示） -->
+<div class="print-only" id="printDoc"></div>
+
+<script type="application/json" id="app-data">
+{
+  "eras":[
+    {"id":"sandai","name":"夏商周","span":"约前2070 — 前771","feature":"奴隶社会 · 青铜时代","detail":"夏朝是我国历史上第一个王朝，王位世袭制确立，中国进入「家天下」时代；商周青铜铸造技艺精湛，甲骨文是汉字的早期形态；西周分封制与礼乐制度奠定宗法等级秩序。"},
+    {"id":"chunqiu-zhanguo","name":"春秋战国","span":"前770 — 前221","feature":"大变革 · 百家争鸣","detail":"铁制农具与牛耕推动生产力飞跃，奴隶社会瓦解、封建社会形成；诸侯争霸与兼并不断，思想上百家争鸣，孔子、孟子、老子、韩非等思想家群星闪耀。"},
+    {"id":"qinhan","name":"秦汉","span":"前221 — 220","feature":"统一多民族国家的建立与巩固","detail":"秦朝首创中央集权制度，统一文字、货币、度量衡，车同轨、书同文；西汉汉武帝推行「大一统」，儒学成为正统，张骞出使西域开辟丝绸之路。"},
+    {"id":"sanguo-jin-nanchao","name":"三国两晋南北朝","span":"220 — 589","feature":"政权分立与民族交融","detail":"三国鼎立、两晋更迭、南北对峙近四百年；北方少数民族内迁与汉化（北魏孝文帝改革），民族大交融；北民南迁使江南经济得到开发。"},
+    {"id":"suitang","name":"隋唐","span":"581 — 907","feature":"繁荣与开放的时代","detail":"大运河贯通南北，科举制打破门第选贤任能；贞观之治与开元盛世国力鼎盛，中外交流频繁，唐诗光耀千古，雕版印刷、曲辕犁等成就突出。"},
+    {"id":"song-liao-jin-yuan","name":"辽宋夏金元","span":"907 — 1368","feature":"民族政权并立 · 经济重心南移","detail":"五代十国更迭后，辽、西夏、金与两宋先后并立，民族交融加深；元朝实现空前统一，首创行省制。经济重心南移完成，活字印刷、指南针、火药三大发明广传世界。"},
+    {"id":"ming-qing","name":"明清","span":"1368 — 1912","feature":"统一多民族国家巩固与发展","detail":"明朝郑和七下西洋、修筑明长城；清朝康乾盛世国力鼎盛，军机处使君主专制空前强化，疆域奠定现代中国版图基础；1840 年鸦片战争后清逐步衰落，1912 年清帝退位，延续两千多年的帝制时代结束。"}
+  ],
+  "dynasties":[
+    {"id":"xia","name":"夏","kind":"unified","start":-2070,"end":-1600,"approx":true,"eraId":"sandai",
+     "founder":{"name":"禹","event":"治水有功，受舜禅让建立夏朝——我国历史上第一个王朝"},"last":{"name":"桀","event":"暴虐无道，被商汤在鸣条之战中击败，夏朝灭亡"},
+     "ach":{"title":"世袭制「家天下」","desc":"禹的儿子启继承王位，王位由「禅让」变为「世袭」，公天下变成家天下。"},"fun":"大禹治水「三过家门而不入」；夏朝已有最早的历法，后人称之为「夏历」。"},
+
+    {"id":"shang","name":"商","kind":"unified","start":-1600,"end":-1046,"approx":true,"eraId":"sandai",
+     "founder":{"name":"汤","event":"灭夏建商，定都亳（今河南商丘一带）"},"last":{"name":"纣（帝辛）","event":"荒淫残暴，牧野之战中兵败自焚，商朝灭亡"},
+     "ach":{"title":"青铜器与甲骨文","desc":"后母戊鼎是世界现存最大的青铜器；甲骨文是已发现的中国最早、较成熟的文字。"},"fun":"盘庚把都城迁到殷，商朝又称「殷商」；传说纣王「酒池肉林」。"},
+
+    {"id":"xizhou","name":"西周","kind":"unified","start":-1046,"end":-771,"approx":false,"eraId":"sandai",
+     "founder":{"name":"周武王姬发","event":"牧野之战灭商，定都镐京（今西安附近），大封诸侯"},"last":{"name":"周幽王","event":"「烽火戏诸侯」，前771年犬戎攻破镐京，西周灭亡"},
+     "ach":{"title":"分封制与礼乐制度","desc":"把土地和人民分封给宗亲功臣，用礼乐制度维护宗法等级秩序。"},"fun":"周初分封七十余国，鲁、齐、燕、宋等大国由此得名；「烽火戏诸侯」是传说，但西周确亡于犬戎入侵。"},
+
+    {"id":"chunqiu","name":"春秋","kind":"transition","start":-770,"end":-476,"approx":false,"eraId":"chunqiu-zhanguo",
+     "founder":{"name":"周平王","event":"前770年东迁洛邑，东周开始，史称「春秋」"},"last":{"name":"东周末期","event":"前476年为春秋下限，奴隶社会走向瓦解"},
+     "ach":{"title":"铁器牛耕与孔子创立儒学","desc":"铁制农具和牛耕开始推广，生产力飞跃；孔子开创儒家学派，主张「仁」与「礼」。"},"fun":"齐桓公「尊王攘夷」成为春秋首霸；「退避三舍」「卧薪尝胆」都出自这段历史。"},
+
+    {"id":"zhanguo","name":"战国","kind":"transition","start":-475,"end":-221,"approx":false,"eraId":"chunqiu-zhanguo",
+     "founder":{"name":"战国开端","event":"前475年，封建社会形成时期开始，七雄并立"},"last":{"name":"秦灭六国","event":"前221年秦统一全国，战国结束"},
+     "ach":{"title":"商鞅变法与百家争鸣","desc":"商鞅在秦国变法图强，为秦统一奠基；思想上百家争鸣空前繁荣。"},"fun":"「完璧归赵」「纸上谈兵」出自战国；都江堰使成都平原成为「天府之国」。"},
+
+    {"id":"qin","name":"秦","kind":"unified","start":-221,"end":-207,"approx":false,"eraId":"qinhan",
+     "founder":{"name":"秦始皇嬴政","event":"前221年灭六国统一全国，建立中央集权制度，自称「始皇帝」"},"last":{"name":"秦二世胡亥","event":"前207年秦亡，子婴向刘邦投降"},
+     "ach":{"title":"中央集权与「书同文」","desc":"废分封、行郡县；统一文字、货币、度量衡，车同轨。"},"fun":"兵马俑被誉为「世界第八大奇迹」；长城、阿房宫都是秦的浩大工程。"},
+
+    {"id":"xihan","name":"西汉","kind":"unified","start":-202,"end":9,"approx":false,"eraId":"qinhan",
+     "founder":{"name":"汉高祖刘邦","event":"前202年建立西汉，定都长安，与民休养生息"},"last":{"name":"汉平帝","event":"公元9年外戚王莽夺权称帝，西汉灭亡"},
+     "ach":{"title":"汉武帝大一统与丝绸之路","desc":"「推恩令」削弱诸侯王势力；罢黜百家、独尊儒术；张骞通西域，开辟丝绸之路。"},"fun":"「文景之治」轻徭薄赋；司马迁忍辱著《史记》——中国第一部纪传体通史。"},
+
+    {"id":"xinmang","name":"新莽","kind":"transition","start":9,"end":23,"approx":false,"eraId":"qinhan",
+     "founder":{"name":"王莽","event":"公元9年篡汉称帝，国号「新」"},"last":{"name":"王莽","event":"23年绿林军攻入长安，新朝灭亡"},
+     "ach":{"title":"王莽改制","desc":"托古改制，改革币制与土地制度，措施脱离实际，加速社会动荡。"},"fun":"西汉末至东汉初，绿林、赤眉等农民起义此起彼伏。"},
+
+    {"id":"donghan","name":"东汉","kind":"unified","start":25,"end":220,"approx":false,"eraId":"qinhan",
+     "founder":{"name":"光武帝刘秀","event":"25年重建汉朝，定都洛阳，史称东汉"},"last":{"name":"汉献帝刘协","event":"220年曹丕代汉称帝，东汉灭亡"},
+     "ach":{"title":"蔡伦改进造纸术","desc":"用树皮、麻头等廉价原料造纸，大大降低书写成本，推动文化传播。"},"fun":"「光武中兴」；班超经营西域；华佗发明麻沸散，张仲景著《伤寒杂病论》。"},
+
+    {"id":"sanguo","name":"三国","kind":"transition","start":220,"end":280,"approx":false,"eraId":"sanguo-jin-nanchao",
+     "founder":{"name":"魏·曹丕 / 蜀·刘备 / 吴·孙权","event":"220年曹丕代汉建魏，221年刘备建蜀，229年孙权称帝建吴"},"last":{"name":"魏元帝曹奂","event":"280年西晋灭吴，三国鼎立局面结束"},
+     "ach":{"title":"三国鼎立","desc":"208年赤壁之战奠定三分天下格局；三国各自发展经济，诸葛亮治蜀休养生息。"},"fun":"关羽「过五关斩六将」；小说《三国演义》的历史原型就是这段时期。"},
+
+    {"id":"xijin","name":"西晋","kind":"unified","start":266,"end":316,"approx":false,"eraId":"sanguo-jin-nanchao",
+     "founder":{"name":"晋武帝司马炎","event":"266年代魏称帝；280年灭吴，结束三国分裂"},"last":{"name":"晋愍帝司马邺","event":"316年被匈奴人刘曜所俘，西晋灭亡"},
+     "ach":{"title":"结束分裂 · 短暂统一","desc":"280年实现短暂统一，但八王之乱后很快灭亡。"},"fun":"「八王之乱」耗尽国力；西晋灭亡后，北方陷入十六国混战。"},
+
+    {"id":"dongjin","name":"东晋","kind":"transition","start":317,"end":420,"approx":false,"eraId":"sanguo-jin-nanchao",
+     "founder":{"name":"晋元帝司马睿","event":"317年建立东晋，定都建康（今南京），与北方十六国对峙"},"last":{"name":"晋恭帝司马德文","event":"420年被刘裕所废，东晋灭亡"},
+     "ach":{"title":"淝水之战与江南开发","desc":"383年谢玄以少胜多击败前秦苻坚，保住南方；北民南迁开发江南。"},"fun":"「风声鹤唳、草木皆兵」出自淝水之战；王羲之《兰亭序》被誉为「天下第一行书」。"},
+
+    {"id":"nanbeichao","name":"南北朝","kind":"transition","start":420,"end":589,"approx":false,"eraId":"sanguo-jin-nanchao",
+     "founder":{"name":"南朝宋武帝刘裕","event":"420年代晋建宋，南朝开始；北方北魏统一"},"last":{"name":"陈后主陈叔宝","event":"589年隋军灭陈，南北朝分裂局面结束"},
+     "ach":{"title":"北魏孝文帝改革","desc":"鲜卑族孝文帝迁都洛阳、改汉姓、说汉语，促进民族大交融。"},"fun":"北朝民歌《木兰辞》家喻户晓；江南手工业、商业迅速发展。"},
+
+    {"id":"sui","name":"隋","kind":"unified","start":581,"end":618,"approx":false,"eraId":"suitang",
+     "founder":{"name":"隋文帝杨坚","event":"581年代北周建隋；589年灭陈，重新统一全国"},"last":{"name":"隋炀帝杨广","event":"618年在江都被部下杀死，隋朝灭亡"},
+     "ach":{"title":"大运河与科举制","desc":"605年起开凿贯通南北的大运河；创立科举制，分科考试选拔官员。"},"fun":"大运河至今仍在通航，是古代世界上最长的运河；科举制沿用了一千三百多年。"},
+
+    {"id":"tang","name":"唐","kind":"unified","start":618,"end":907,"approx":false,"eraId":"suitang",
+     "founder":{"name":"唐高祖李渊","event":"618年建立唐朝，定都长安，开创大唐基业"},"last":{"name":"唐哀帝李柷","event":"907年被朱温废黜，唐朝灭亡"},
+     "ach":{"title":"贞观之治 · 开元盛世","desc":"唐太宗、唐玄宗时期国力鼎盛；唐诗繁荣，中外交流频繁。"},"fun":"玄奘西行取经、鉴真东渡日本；李白、杜甫被誉为「诗仙」「诗圣」。"},
+
+    {"id":"wudai","name":"五代十国","kind":"transition","start":907,"end":960,"approx":false,"eraId":"song-liao-jin-yuan",
+     "founder":{"name":"后梁太祖朱温","event":"907年代唐建后梁，五代开始"},"last":{"name":"后周恭帝","event":"960年赵匡胤陈桥兵变，五代结束、北宋开始"},
+     "ach":{"title":"南方经济继续发展","desc":"中原王朝频繁更迭，南方十国相对安定，经济重心继续南移。"},"fun":"「五代」指中原更迭的后梁、后唐、后晋、后汉、后周；「十国」多位于南方。"},
+
+    {"id":"liao","name":"辽","kind":"ethnic","start":916,"end":1125,"approx":false,"eraId":"song-liao-jin-yuan",
+     "founder":{"name":"辽太祖耶律阿保机","event":"916年建立契丹国（辽），定都上京临潢府"},"last":{"name":"天祚帝耶律延禧","event":"1125年被金军所俘，辽朝灭亡"},
+     "ach":{"title":"南北面官制 · 因俗而治","desc":"契丹族建立；南面官治理汉人、北面官治理契丹人，因地制宜。"},"fun":"契丹仿汉字创制契丹文字；1005年宋辽订立「澶渊之盟」，此后长期和平。"},
+
+    {"id":"beisong","name":"北宋","kind":"unified","start":960,"end":1127,"approx":false,"eraId":"song-liao-jin-yuan",
+     "founder":{"name":"宋太祖赵匡胤","event":"960年陈桥兵变「黄袍加身」建北宋，定都东京（开封）"},"last":{"name":"宋钦宗赵桓","event":"1127年靖康之变，金军攻陷东京，北宋灭亡"},
+     "ach":{"title":"活字印刷术与交子","desc":"毕昇发明活字印刷术；四川地区发行世界最早的纸币「交子」。"},"fun":"「杯酒释兵权」；张择端《清明上河图》再现北宋都城繁华。"},
+
+    {"id":"xixia","name":"西夏","kind":"ethnic","start":1038,"end":1227,"approx":false,"eraId":"song-liao-jin-yuan",
+     "founder":{"name":"元昊","event":"1038年称帝建西夏，定都兴庆（今银川），仿宋设官制"},"last":{"name":"末主李睍","event":"1227年被蒙古军所灭，西夏灭亡"},
+     "ach":{"title":"创制西夏文字","desc":"党项族建立；仿照汉字创制西夏文，建立整套王朝制度。"},"fun":"西夏与宋时战时和；元昊推行「秃发令」等改革，积极学习汉文化。"},
+
+    {"id":"jin","name":"金","kind":"ethnic","start":1115,"end":1234,"approx":false,"eraId":"song-liao-jin-yuan",
+     "founder":{"name":"金太祖完颜阿骨打","event":"1115年建立金朝，定都会宁（今哈尔滨附近）"},"last":{"name":"金哀宗完颜守绪","event":"1234年蔡州城破，金朝灭亡"},
+     "ach":{"title":"猛安谋克制","desc":"女真族建立；兵民合一的组织，平时生产、战时出征。"},"fun":"1125年金灭辽，1127年靖康之变灭北宋；金朝迁都中都（今北京）。"},
+
+    {"id":"nansong","name":"南宋","kind":"unified","start":1127,"end":1279,"approx":false,"eraId":"song-liao-jin-yuan",
+     "founder":{"name":"宋高宗赵构","event":"1127年在应天府即位，后定都临安（今杭州）"},"last":{"name":"宋末帝赵昺","event":"1279年崖山海战，南宋灭亡"},
+     "ach":{"title":"经济重心南移完成","desc":"两宋时期经济重心由北方移到南方；海外贸易兴盛，设市舶司管理。"},"fun":"岳飞「精忠报国」抗金；海上丝绸之路远达东非；南方棉纺织业兴起。"},
+
+    {"id":"yuan","name":"元","kind":"unified-min","start":1271,"end":1368,"approx":false,"eraId":"song-liao-jin-yuan",
+     "founder":{"name":"元世祖忽必烈","event":"1271年建立元朝，定都大都（今北京），1279年统一全国"},"last":{"name":"元顺帝妥懽帖睦尔","event":"1368年明军攻占大都，元朝灭亡（北元退居漠北）"},
+     "ach":{"title":"行省制与宣政院","desc":"蒙古族建立；首创行省制度治理地方，设宣政院管辖西藏，疆域空前辽阔。"},"fun":"元朝是当时世界上疆域最辽阔的国家；马可·波罗来华；「元曲」与杂剧兴盛。"},
+
+    {"id":"ming","name":"明","kind":"unified","start":1368,"end":1644,"approx":false,"eraId":"ming-qing",
+     "founder":{"name":"明太祖朱元璋","event":"1368年建立明朝，定都应天府（今南京），后迁都北京"},"last":{"name":"崇祯帝朱由检","event":"1644年李自成攻入北京，崇祯自缢，明朝灭亡"},
+     "ach":{"title":"郑和下西洋 · 世界航海史上的壮举","desc":"1405—1433年郑和先后七次下西洋，船队规模空前，最远到达非洲东海岸和红海沿岸，堪称世界航海史上的壮举。"},"fun":"《本草纲目》《天工开物》等科技巨著诞生于明代；八股取士束缚了思想。"},
+
+    {"id":"qing","name":"清","kind":"unified-min","start":1644,"end":1912,"approx":false,"eraId":"ming-qing",
+     "founder":{"name":"顺治帝福临","event":"1644年清军入关，定都北京，逐步统一全国（「清」国号为1636年皇太极所定）"},"last":{"name":"宣统帝溥仪","event":"1912年2月12日清帝退位，清朝灭亡，延续两千多年的帝制时代结束"},
+     "ach":{"title":"康乾盛世 · 统一多民族国家","desc":"满族建立；康熙、雍正、乾隆时期国力鼎盛，设军机处强化集权，奠定现代中国版图基础。"},"fun":"1684年设台湾府（郑成功收复台湾）；「闭关锁国」限制对外贸易，埋下近代落后的伏笔；末年闭关自守，落后于世界潮流。"}
+  ],
+  "alts":{
+    "xia":["创制「夏历」","二里头遗址（早期都邑）"],
+    "shang":["盘庚迁殷","青铜铸造技术领先世界"],
+    "xizhou":["宗法制（嫡长子继承）","井田制（土地国有）"],
+    "chunqiu":["齐桓公首霸·尊王攘夷","老子创立道家学派"],
+    "zhanguo":["都江堰（李冰修建）","诸子百家：孟子·韩非·庄子"],
+    "qin":["废分封行郡县","修筑万里长城","秦兵马俑"],
+    "xihan":["文景之治","司马迁《史记》","设太学·独尊儒术"],
+    "xinmang":["托古改制的币制改革","绿林赤眉起义（背景）"],
+    "donghan":["光武中兴","班超经营西域","张仲景《伤寒杂病论》·华佗麻沸散"],
+    "sanguo":["赤壁之战","诸葛亮治蜀","三国各自发展区域经济"],
+    "xijin":["280年灭吴实现统一","八王之乱（转折点）"],
+    "dongjin":["王羲之《兰亭序》","北民南迁·江南开发"],
+    "nanbeichao":["贾思勰《齐民要术》","《木兰辞》等北朝民歌"],
+    "sui":["589年灭陈·统一全国","三省六部制"],
+    "tang":["唐诗繁荣（李白·杜甫）","玄奘西行·鉴真东渡","曲辕犁·筒车"],
+    "wudai":["中原王朝频繁更迭","南方十国经济持续发展"],
+    "beisong":["指南针用于航海","重文轻武国策","《清明上河图》"],
+    "liao":["创制契丹文字","五京制度","澶渊之盟（宋辽和平）"],
+    "xixia":["仿宋建立官制","宋夏榷场贸易"],
+    "jin":["靖康之变灭北宋","女真创制文字","迁都中都（今北京）"],
+    "nansong":["市舶司·海外贸易兴盛","岳飞抗金","南方棉纺织业兴起"],
+    "yuan":["元曲与杂剧（关汉卿）","全国驿道与海运","澎湖巡检司（管辖台湾）"],
+    "ming":["明长城（东起鸭绿江西至嘉峪关）","科技巨著《本草纲目》《天工开物》","戚继光抗倭"],
+    "qing":["军机处（君主专制顶峰）","郑成功收复台湾·1684设台湾府","驻藏大臣·伊犁将军（巩固边疆）"]
+  }
+}
+</script>
+
+<script>
+(function(){
+"use strict";
+var $id = function(i){ return document.getElementById(i); };
+var data = JSON.parse($id("app-data").textContent);
+var eras = data.eras, dyns = data.dynasties;
+var eraMap = {}, dynMap = {};
+eras.forEach(function(e){ eraMap[e.id] = e; });
+dyns.forEach(function(d){ dynMap[d.id] = d; });
+var alts = data.alts || {};
+
+var KIND = {
+  "unified":"统一王朝",
+  "unified-min":"统一王朝·少数民族★",
+  "ethnic":"民族政权·并立",
+  "transition":"分裂·过渡"
+};
+var KIND_SHORT = {
+  "unified":"统一",
+  "unified-min":"统一·★",
+  "ethnic":"民族政权",
+  "transition":"分裂期"
+};
+
+function yr(n){
+  if (typeof n !== "number") return "" + n;
+  if (n === 0) return "公元元年";
+  return n < 0 ? "前" + (-n) : "" + n;
+}
+function span(d){
+  var a = d.approx ? "约" : "";
+  return a + yr(d.start) + " — " + a + yr(d.end);
+}
+function segWidth(d, eraDur, count){
+  var dur = Math.abs(d.end - d.start) || 1;
+  var base = Math.max(340, 170 * count);
+  var w = base * dur / eraDur;
+  return Math.round(Math.min(240, Math.max(96, w)));
+}
+function eraDuration(eid){
+  var list = dyns.filter(function(d){ return d.eraId === eid; });
+  var s = list[0].start, en = list[list.length-1].end;
+  return Math.abs(en - s) || 1;
+}
+
+/* ---------- 时代导航 ---------- */
+var navEl = $id("eraNav");
+eras.forEach(function(e){
+  var b = document.createElement("button");
+  b.className = "chip";
+  b.textContent = e.name;
+  b.dataset.era = e.id;
+  b.addEventListener("click", function(){ goEra(e.id); });
+  navEl.appendChild(b);
+});
+function setActiveChip(eid){
+  var chips = navEl.querySelectorAll(".chip");
+  chips.forEach(function(c){ c.classList.toggle("active", c.dataset.era === eid); });
+}
+function goEra(eid){
+  var band = document.querySelector('.era-band[data-era="'+eid+'"]');
+  var box = $id("timelineScroll");
+  if (band && box){
+    box.scrollTo({ left: band.offsetLeft - 8, behavior: "smooth" });
+  }
+  setActiveChip(eid);
+  var card = document.querySelector('.feat-card[data-era="'+eid+'"]');
+  if (card){ card.scrollIntoView({ behavior: "smooth", block: "nearest" }); }
+}
+
+/* ---------- 时间轴 ---------- */
+var track = $id("timelineTrack");
+eras.forEach(function(e){
+  var list = dyns.filter(function(d){ return d.eraId === e.id; });
+  var eraDur = eraDuration(e.id);
+
+  var band = document.createElement("div");
+  band.className = "era-band";
+  band.dataset.era = e.id;
+
+  var label = document.createElement("div");
+  label.className = "era-band-label";
+  label.innerHTML = '<span class="era-name">'+e.name+'</span><span class="era-years">'+e.span+'</span>';
+
+  var body = document.createElement("div");
+  body.className = "era-band-body";
+
+  list.forEach(function(d){
+    var s = document.createElement("button");
+    s.className = "seg seg-" + d.kind;
+    s.style.width = segWidth(d, eraDur, list.length) + "px";
+    s.type = "button";
+    s.setAttribute("aria-label", d.name + " " + span(d));
+    var star = d.kind === "unified-min" ? '<span class="star">★</span>' : "";
+    s.innerHTML =
+      '<span class="seg-kind">'+KIND_SHORT[d.kind]+'</span>'+
+      '<span class="seg-name">'+d.name+star+'</span>'+
+      '<span class="seg-years">'+span(d)+'</span>'+
+      '<span class="seg-ach">'+d.ach.title+'</span>';
+    s.addEventListener("click", function(){ openDrawer(d.id); });
+    body.appendChild(s);
+  });
+
+  band.appendChild(label);
+  band.appendChild(body);
+  track.appendChild(band);
+});
+
+/* 桌面端左右箭头 */
+var box = $id("timelineScroll");
+$id("arrowLeft").addEventListener("click", function(){ box.scrollBy({ left: -box.clientWidth * 0.75, behavior: "smooth" }); });
+$id("arrowRight").addEventListener("click", function(){ box.scrollBy({ left: box.clientWidth * 0.75, behavior: "smooth" }); });
+
+/* ---------- 时代特征卡片 ---------- */
+var grid = $id("featGrid");
+eras.forEach(function(e, i){
+  var list = dyns.filter(function(d){ return d.eraId === e.id; });
+  var card = document.createElement("article");
+  card.className = "feat-card";
+  card.dataset.era = e.id;
+  var chips = list.map(function(d){
+    return '<span class="feat-chip fc-'+d.kind+'">'+d.name+'</span>';
+  }).join("");
+  card.innerHTML =
+    '<div class="feat-num">第'+["一","二","三","四","五","六","七"][i]+'段</div>'+
+    '<div class="feat-head"><span class="feat-name">'+e.name+'</span><span class="feat-span">'+e.span+'</span></div>'+
+    '<div class="feat-feature">'+e.feature+'</div>'+
+    '<p class="feat-detail">'+e.detail+'</p>'+
+    '<div class="feat-chips">'+chips+'</div>';
+  card.addEventListener("click", function(){ goEra(e.id); });
+  grid.appendChild(card);
+});
+
+/* ---------- 详情抽屉 ---------- */
+var drawer = $id("drawer"), backdrop = $id("drawerBackdrop");
+function openDrawer(id){
+  var d = dynMap[id], e = eraMap[d.eraId];
+  var html =
+    '<div class="dw-head">'+
+      '<span class="dw-name">'+d.name+'</span>'+
+      '<span class="dw-badge badge-'+d.kind+'">'+KIND[d.kind]+'</span>'+
+      '<span class="dw-years">'+span(d)+'</span>'+
+    '</div>'+
+    '<div class="dw-era">'+e.name+'时期 · '+e.span+'</div>'+
+
+    '<div class="dw-block">'+
+      '<h4>开国 · 亡国</h4>'+
+      '<div class="ruler-row"><span class="ruler-tag founder">开国</span><div><b>'+d.founder.name+'</b><p>'+d.founder.event+'</p></div></div>'+
+      '<div class="ruler-row"><span class="ruler-tag last">末代</span><div><b>'+d.last.name+'</b><p>'+d.last.event+'</p></div></div>'+
+    '</div>'+
+
+    '<div class="dw-block">'+
+      '<h4>标志性成就</h4>'+
+      '<div class="ach-card"><b>'+d.ach.title+'</b><p>'+d.ach.desc+'</p></div>'+
+    '</div>'+
+    (alts[d.id] && alts[d.id].length ?
+      '<div class="dw-block">'+
+        '<h4>其他代表性成就</h4>'+
+        '<ul class="alt-list">'+alts[d.id].map(function(a){ return '<li>'+a+'</li>'; }).join('')+'</ul>'+
+      '</div>'
+      : '')+
+
+    '<div class="dw-block">'+
+      '<h4>时代特征 · '+e.name+'</h4>'+
+      '<p class="dw-feature">'+e.feature+'</p>'+
+      '<p class="dw-detail">'+e.detail+'</p>'+
+    '</div>'+
+
+    '<div class="dw-block fun"><h4>小典故</h4><p>'+d.fun+'</p></div>';
+
+  $id("drawerBody").innerHTML = html;
+  drawer.classList.add("open");
+  backdrop.classList.add("open");
+  document.body.classList.add("no-scroll");
+  drawer.scrollTop = 0;
+}
+function closeDrawer(){
+  drawer.classList.remove("open");
+  backdrop.classList.remove("open");
+  document.body.classList.remove("no-scroll");
+}
+backdrop.addEventListener("click", closeDrawer);
+$id("drawerClose").addEventListener("click", closeDrawer);
+document.addEventListener("keydown", function(ev){
+  if (ev.key === "Escape") closeDrawer();
+});
+
+/* ---------- 打印 ---------- */
+$id("printBtn").addEventListener("click", function(){ window.print(); });
+function kindLong(k){
+  return {
+    "unified":"统一王朝（汉族为主）",
+    "unified-min":"统一王朝（少数民族建立）★",
+    "ethnic":"民族政权（并立）",
+    "transition":"分裂·过渡"
+  }[k];
+}
+function buildPrintDoc(){
+  var authorName = ($id("authorName").textContent || "＿＿＿＿").trim();
+  var authorClass = ($id("authorClass").textContent || "＿＿＿＿").trim();
+
+  var rows = dyns.map(function(d){
+    return '<tr>'+
+      '<td class="td-'+d.kind+'"><b>'+d.name+'</b></td>'+
+      '<td>'+span(d)+'</td>'+
+      '<td>'+d.founder.name+'</td>'+
+      '<td>'+d.last.name+'</td>'+
+      '<td>'+d.ach.title+'</td>'+
+      '<td>'+kindLong(d.kind)+'</td>'+
+    '</tr>';
+  }).join("");
+
+  var featRows = eras.map(function(e){
+    return '<tr>'+
+      '<td><b>'+e.name+'</b></td>'+
+      '<td>'+e.span+'</td>'+
+      '<td>'+e.feature+'<br><span style="font-weight:400">'+e.detail+'</span></td>'+
+    '</tr>';
+  }).join("");
+
+  $id("printDoc").innerHTML =
+    '<div class="p-cover">'+
+      '<div class="p-eyebrow">初一历史暑假作业 · 手绘朝代时间轴（数字互动版）</div>'+
+      '<h1>中国古代朝代时间轴</h1>'+
+      '<div style="font-size:13px">夏商周 — 清</div>'+
+      '<div class="p-meta"><span>作者：'+authorName+'</span><span>班级：'+authorClass+'</span><span>日期：'+new Date().getFullYear()+'年'+((new Date().getMonth()+1))+'月'+new Date().getDate()+'日</span></div>'+
+      '<div class="p-ge">夏商与西周，东周分两段；<br>春秋和战国，一统秦两汉；<br>三分魏蜀吴，两晋前后延；<br>南北朝并立，隋唐五代传；<br>宋元明清后，皇朝至此完。</div>'+
+      '<ul class="p-req"><li>① 标注起止年份、开国/亡国君主　② 每朝代 1 个标志性成就</li><li>③ 色彩区分民族政权与统一王朝　④ 附每一时期时代特征</li></ul>'+
+    '</div>'+
+    '<div class="p-legend">'+
+      '<span><span class="sw sw-u"></span>统一王朝（汉族为主）</span>'+
+      '<span><span class="sw sw-um"></span>统一王朝·少数民族★</span>'+
+      '<span><span class="sw sw-e"></span>民族政权·并立</span>'+
+      '<span><span class="sw sw-t"></span>分裂·过渡</span>'+
+    '</div>'+
+    '<h2 class="p-title">一、朝代时间总表</h2>'+
+    '<table><thead><tr><th>朝代</th><th>起止时间</th><th>开国君主</th><th>末代君主</th><th>标志性成就</th><th>类型</th></tr></thead><tbody>'+rows+'</tbody></table>'+
+    '<h2 class="p-title pb">二、时代特征</h2>'+
+    '<table><thead><tr><th>时期</th><th>起止</th><th>时代特征</th></tr></thead><tbody>'+featRows+'</tbody></table>'+
+    '<p class="p-note">依据教育部统编《中国历史》（七年级）教材口径编写；历史年代存在不同考订，以课堂所讲为准。</p>';
+}
+buildPrintDoc();
+window.addEventListener("beforeprint", buildPrintDoc);
+
+/* 时代导航滚动位置高亮 */
+box.addEventListener("scroll", function(){
+  var bands = track.querySelectorAll(".era-band");
+  var cur = null;
+  bands.forEach(function(b){
+    if (b.offsetLeft <= box.scrollLeft + 8) cur = b.dataset.era;
+  });
+  if (cur) setActiveChip(cur);
+}, { passive: true });
+})();
+</script>
+<script>
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('./sw.js').catch(function(e) { console.warn('SW 注册失败', e); });
+}
+</script>
+</body>
+</html>

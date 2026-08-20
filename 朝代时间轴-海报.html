@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>中国古代朝代时间轴 · 海报（A2 单页）</title>
+<style>
+:root{
+  --paper:#f6f1e7; --paper-deep:#eee5d2; --card:#fbf7ee;
+  --ink:#2b2723; --ink-soft:#6f6457; --line:#d8ccb4;
+  --cinnabar:#a8322d; --teal:#2d6a6a; --clay:#8a7b63; --gold:#b8893a;
+  --serif:"Noto Serif SC","Songti SC","STSong","SimSun",serif;
+  --sans:"PingFang SC","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:#fff;}
+.poster{
+  width:2244px; height:1587px; background:var(--paper); color:var(--ink);
+  font-family:var(--sans); padding:44px 64px 32px; display:flex; flex-direction:column;
+}
+
+/* ===== 眉题 ===== */
+.masthead{display:flex; align-items:flex-end; justify-content:space-between; border-bottom:3px solid var(--ink); padding-bottom:16px;}
+.mast-eyebrow{font-size:20px; letter-spacing:8px; color:var(--gold); font-weight:600;}
+.masthead h1{font-family:var(--serif); font-size:72px; letter-spacing:8px; font-weight:800; margin-top:8px; line-height:1.1;}
+.masthead h1 em{color:var(--cinnabar); font-style:normal;}
+.mast-sub{font-size:23px; color:var(--ink-soft); margin-top:8px; letter-spacing:1px;}
+.mast-right{text-align:right;}
+.mast-author{font-family:var(--serif); font-size:42px; font-weight:700; letter-spacing:5px;}
+.mast-class{font-size:20px; color:var(--ink-soft); margin-top:5px; letter-spacing:1px;}
+.mast-tag{display:inline-block; margin-top:10px; font-size:16px; color:#fff; background:var(--cinnabar); border-radius:999px; padding:4px 18px; letter-spacing:2px;}
+
+/* ===== 朝代歌 ===== */
+.ge{margin:16px 0 14px; text-align:center; font-family:var(--serif); font-size:22px; letter-spacing:2px; line-height:1.8; background:var(--card); border:1px solid var(--line); border-radius:14px; padding:10px 20px;}
+.ge b{color:var(--cinnabar); font-weight:700;}
+
+/* ===== 时间轴（确定式像素布局，杜绝 flex 溢出重叠） ===== */
+.tl{display:flex; flex-direction:column;}
+.tl-labels{display:flex; margin-bottom:6px;}
+.era-label{
+  flex:none; background:var(--ink); color:var(--paper); border-radius:8px;
+  padding:3px 0; text-align:center; font-family:var(--serif); font-size:19px; font-weight:700; line-height:1.3;
+}
+.era-label .sp{font-family:var(--sans); font-size:11px; font-weight:400; color:var(--gold); margin-left:5px;}
+.era-label + .era-label{margin-left:14px;}
+.tl-segs{display:flex;}
+.era{display:flex; flex:none; min-height:0;}
+.era + .era{margin-left:14px;}
+.seg{
+  flex:none; height:96px; display:flex; align-items:center; justify-content:center;
+  border-radius:8px; color:#fff; text-align:center; padding:0 3px;
+  box-shadow:inset 0 -10px 16px rgba(0,0,0,.13);
+}
+.seg .nm{font-family:var(--serif); font-size:20px; font-weight:700; letter-spacing:1px; line-height:1.3;}
+.seg .nm .star{color:#ffd98a; font-size:15px;}
+.seg + .seg{margin-left:6px;}
+.seg-unified{background:linear-gradient(160deg,#b4503f,#96342a);}
+.seg-unified-min{background:linear-gradient(160deg,#96503a,#6f2f22);}
+.seg-ethnic{background:linear-gradient(160deg,#3a7f7a,#2a5c58);}
+.seg-transition{background:linear-gradient(160deg,#9c8f7a,#7f7260);}
+
+/* ===== 下部两栏 ===== */
+.lower{flex:1; display:flex; gap:28px; margin-top:20px; min-height:0;}
+.panel{background:var(--card); border:1px solid var(--line); border-radius:16px; padding:16px 18px; display:flex; flex-direction:column; min-width:0; min-height:0;}
+.ach-panel{flex:1.15;}
+.feat-panel{flex:1;}
+.panel-title{font-family:var(--serif); font-size:30px; font-weight:800; letter-spacing:3px; margin-bottom:10px; display:flex; align-items:center; gap:12px; white-space:nowrap;}
+.panel-title::after{content:""; flex:1; height:2px; background:var(--line);}
+.panel-title .cnt{font-family:var(--sans); font-size:18px; color:var(--ink-soft); font-weight:400; letter-spacing:0;}
+
+.ach-grid{flex:1; min-height:0; display:grid; grid-template-columns:1fr 1fr; grid-template-rows:repeat(12,1fr); gap:8px 20px;}
+.ach-item{
+  display:flex; flex-direction:column; justify-content:center; gap:2px;
+  background:var(--paper); border-radius:9px; padding:4px 12px 4px 14px;
+  border-left:6px solid var(--cinnabar); overflow:hidden;
+}
+.ach-item.k-unified{border-left-color:var(--cinnabar);}
+.ach-item.k-unified-min{border-left-color:#7a3527;}
+.ach-item.k-ethnic{border-left-color:var(--teal);}
+.ach-item.k-transition{border-left-color:var(--clay);}
+.it-line1{display:flex; align-items:baseline; gap:9px;}
+.it-line1 .nm{font-family:var(--serif); font-size:23px; font-weight:700; flex:0 0 auto;}
+.it-line1 .yr{font-size:14px; color:var(--ink-soft); flex:0 0 auto;}
+.it-line1 .ac{font-size:17px; font-weight:600; color:var(--ink); flex:1; text-align:right; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+.it-line2{font-size:13px; color:var(--clay-deep,#7a6d58); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+
+.feat-list{flex:1; min-height:0; display:flex; flex-direction:column; gap:8px;}
+.feat-item{background:var(--paper); border-radius:9px; padding:7px 14px; flex:1; min-height:0; display:flex; flex-direction:column; justify-content:center;}
+.feat-head{display:flex; align-items:baseline; gap:9px;}
+.feat-idx{font-family:var(--serif); font-size:13px; color:var(--gold); font-weight:700; flex:0 0 auto;}
+.feat-name{font-family:var(--serif); font-size:22px; font-weight:700;}
+.feat-span{font-size:13px; color:var(--ink-soft);}
+.feat-feature{font-size:16px; font-weight:700; color:var(--cinnabar-deep); margin-top:2px;}
+.feat-detail{font-size:13.5px; color:var(--ink-soft); line-height:1.4; margin-top:2px;}
+
+/* ===== 页脚 ===== */
+.foot{margin-top:16px; display:flex; align-items:center; justify-content:space-between; gap:20px; border-top:2px solid var(--line); padding-top:11px;}
+.legend{display:flex; gap:24px; flex-wrap:nowrap;}
+.legend .item{display:flex; align-items:center; gap:8px; font-size:18px; color:var(--ink); white-space:nowrap;}
+.sw{width:21px; height:21px; border-radius:5px; border:1px solid rgba(0,0,0,.15);}
+.sw-u{background:linear-gradient(135deg,#b4503f,#96342a);}
+.sw-um{background:linear-gradient(135deg,#96503a,#6f2f22);}
+.sw-e{background:linear-gradient(135deg,#3a7f7a,#2a5c58);}
+.sw-t{background:linear-gradient(135deg,#9c8f7a,#7f7260);}
+.note{font-size:15px; color:var(--ink-soft); text-align:right; line-height:1.6;}
+
+@page{size:594mm 420mm; margin:0;}
+</style>
+</head>
+<body>
+<div class="poster">
+
+  <header class="masthead">
+    <div>
+      <div class="mast-eyebrow">初一历史暑假作业</div>
+      <h1>中国古代<em>朝代</em>时间轴</h1>
+      <div class="mast-sub">夏商周 — 清 · 全朝（约前2070 — 1912）</div>
+    </div>
+    <div class="mast-right">
+      <div class="mast-author">陈涵润</div>
+      <div class="mast-class">初一（1）班</div>
+      <span class="mast-tag">数字互动版作业 · 单页总览</span>
+    </div>
+  </header>
+
+  <div class="ge">
+    夏商与西周，<b>东周分两段</b>；春秋和战国，<b>一统秦两汉</b>；三分魏蜀吴，<b>两晋前后延</b>；南北朝并立，<b>隋唐五代传</b>；宋元明清后，<b>皇朝至此完</b>。
+  </div>
+
+  <section class="timeline" id="timeline"></section>
+
+  <section class="lower">
+    <div class="panel ach-panel">
+      <h2 class="panel-title">历代标志性成就 <span class="cnt">每朝 1 个核心 + 备选</span></h2>
+      <div class="ach-grid" id="achGrid"></div>
+    </div>
+    <div class="panel feat-panel">
+      <h2 class="panel-title">七段时代特征 <span class="cnt">统一多民族国家 · 从建立到巩固</span></h2>
+      <div class="feat-list" id="featList"></div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <div class="legend">
+      <span class="item"><span class="sw sw-u"></span>统一王朝</span>
+      <span class="item"><span class="sw sw-um"></span>统一王朝·少数民族★</span>
+      <span class="item"><span class="sw sw-e"></span>民族政权·并立</span>
+      <span class="item"><span class="sw sw-t"></span>分裂·过渡</span>
+    </div>
+    <div class="note">依据教育部统编《中国历史》（七年级）口径 · 年代采用通行说法（夏商纪年用「约」）· 以课堂所讲为准</div>
+  </footer>
+
+</div>
+
+<script type="application/json" id="app-data">{
+  "eras":[
+    {"id":"sandai","name":"夏商周","span":"约前2070 — 前771","feature":"奴隶社会 · 青铜时代","detail":"夏朝是我国历史上第一个王朝，王位世袭制确立，中国进入「家天下」时代；商周青铜铸造技艺精湛，甲骨文是汉字的早期形态；西周分封制与礼乐制度奠定宗法等级秩序。"},
+    {"id":"chunqiu-zhanguo","name":"春秋战国","span":"前770 — 前221","feature":"大变革 · 百家争鸣","detail":"铁制农具与牛耕推动生产力飞跃，奴隶社会瓦解、封建社会形成；诸侯争霸与兼并不断，思想上百家争鸣，孔子、孟子、老子、韩非等思想家群星闪耀。"},
+    {"id":"qinhan","name":"秦汉","span":"前221 — 220","feature":"统一多民族国家的建立与巩固","detail":"秦朝首创中央集权制度，统一文字、货币、度量衡，车同轨、书同文；西汉汉武帝推行「大一统」，儒学成为正统，张骞出使西域开辟丝绸之路。"},
+    {"id":"sanguo-jin-nanchao","name":"三国两晋南北朝","span":"220 — 589","feature":"政权分立与民族交融","detail":"三国鼎立、两晋更迭、南北对峙近四百年；北方少数民族内迁与汉化（北魏孝文帝改革），民族大交融；北民南迁使江南经济得到开发。"},
+    {"id":"suitang","name":"隋唐","span":"581 — 907","feature":"繁荣与开放的时代","detail":"大运河贯通南北，科举制打破门第选贤任能；贞观之治与开元盛世国力鼎盛，中外交流频繁，唐诗光耀千古，雕版印刷、曲辕犁等成就突出。"},
+    {"id":"song-liao-jin-yuan","name":"辽宋夏金元","span":"907 — 1368","feature":"民族政权并立 · 经济重心南移","detail":"五代十国更迭后，辽、西夏、金与两宋先后并立，民族交融加深；元朝实现空前统一，首创行省制。经济重心南移完成，活字印刷、指南针、火药三大发明广传世界。"},
+    {"id":"ming-qing","name":"明清","span":"1368 — 1912","feature":"统一多民族国家巩固与发展","detail":"明朝郑和七下西洋、修筑明长城；清朝康乾盛世国力鼎盛，军机处使君主专制空前强化，疆域奠定现代中国版图基础；1840 年鸦片战争后清逐步衰落，1912 年清帝退位，延续两千多年的帝制时代结束。"}
+  ],
+  "dynasties":[
+    {"id":"xia","name":"夏","kind":"unified","start":-2070,"end":-1600,"approx":true,"eraId":"sandai",
+     "founder":{"name":"禹","event":"治水有功，受舜禅让建立夏朝——我国历史上第一个王朝"},"last":{"name":"桀","event":"暴虐无道，被商汤在鸣条之战中击败，夏朝灭亡"},
+     "ach":{"title":"世袭制「家天下」","desc":"禹的儿子启继承王位，王位由「禅让」变为「世袭」，公天下变成家天下。"},"fun":"大禹治水「三过家门而不入」；夏朝已有最早的历法，后人称之为「夏历」。"},
+
+    {"id":"shang","name":"商","kind":"unified","start":-1600,"end":-1046,"approx":true,"eraId":"sandai",
+     "founder":{"name":"汤","event":"灭夏建商，定都亳（今河南商丘一带）"},"last":{"name":"纣（帝辛）","event":"荒淫残暴，牧野之战中兵败自焚，商朝灭亡"},
+     "ach":{"title":"青铜器与甲骨文","desc":"后母戊鼎是世界现存最大的青铜器；甲骨文是已发现的中国最早、较成熟的文字。"},"fun":"盘庚把都城迁到殷，商朝又称「殷商」；传说纣王「酒池肉林」。"},
+
+    {"id":"xizhou","name":"西周","kind":"unified","start":-1046,"end":-771,"approx":false,"eraId":"sandai",
+     "founder":{"name":"周武王姬发","event":"牧野之战灭商，定都镐京（今西安附近），大封诸侯"},"last":{"name":"周幽王","event":"「烽火戏诸侯」，前771年犬戎攻破镐京，西周灭亡"},
+     "ach":{"title":"分封制与礼乐制度","desc":"把土地和人民分封给宗亲功臣，用礼乐制度维护宗法等级秩序。"},"fun":"周初分封七十余国，鲁、齐、燕、宋等大国由此得名；「烽火戏诸侯」是传说，但西周确亡于犬戎入侵。"},
+
+    {"id":"chunqiu","name":"春秋","kind":"transition","start":-770,"end":-476,"approx":false,"eraId":"chunqiu-zhanguo",
+     "founder":{"name":"周平王","event":"前770年东迁洛邑，东周开始，史称「春秋」"},"last":{"name":"东周末期","event":"前476年为春秋下限，奴隶社会走向瓦解"},
+     "ach":{"title":"铁器牛耕与孔子创立儒学","desc":"铁制农具和牛耕开始推广，生产力飞跃；孔子开创儒家学派，主张「仁」与「礼」。"},"fun":"齐桓公「尊王攘夷」成为春秋首霸；「退避三舍」「卧薪尝胆」都出自这段历史。"},
+
+    {"id":"zhanguo","name":"战国","kind":"transition","start":-475,"end":-221,"approx":false,"eraId":"chunqiu-zhanguo",
+     "founder":{"name":"战国开端","event":"前475年，封建社会形成时期开始，七雄并立"},"last":{"name":"秦灭六国","event":"前221年秦统一全国，战国结束"},
+     "ach":{"title":"商鞅变法与百家争鸣","desc":"商鞅在秦国变法图强，为秦统一奠基；思想上百家争鸣空前繁荣。"},"fun":"「完璧归赵」「纸上谈兵」出自战国；都江堰使成都平原成为「天府之国」。"},
+
+    {"id":"qin","name":"秦","kind":"unified","start":-221,"end":-207,"approx":false,"eraId":"qinhan",
+     "founder":{"name":"秦始皇嬴政","event":"前221年灭六国统一全国，建立中央集权制度，自称「始皇帝」"},"last":{"name":"秦二世胡亥","event":"前207年秦亡，子婴向刘邦投降"},
+     "ach":{"title":"中央集权与「书同文」","desc":"废分封、行郡县；统一文字、货币、度量衡，车同轨。"},"fun":"兵马俑被誉为「世界第八大奇迹」；长城、阿房宫都是秦的浩大工程。"},
+
+    {"id":"xihan","name":"西汉","kind":"unified","start":-202,"end":9,"approx":false,"eraId":"qinhan",
+     "founder":{"name":"汉高祖刘邦","event":"前202年建立西汉，定都长安，与民休养生息"},"last":{"name":"汉平帝","event":"公元9年外戚王莽夺权称帝，西汉灭亡"},
+     "ach":{"title":"汉武帝大一统与丝绸之路","desc":"「推恩令」削弱诸侯王势力；罢黜百家、独尊儒术；张骞通西域，开辟丝绸之路。"},"fun":"「文景之治」轻徭薄赋；司马迁忍辱著《史记》——中国第一部纪传体通史。"},
+
+    {"id":"xinmang","name":"新莽","kind":"transition","start":9,"end":23,"approx":false,"eraId":"qinhan",
+     "founder":{"name":"王莽","event":"公元9年篡汉称帝，国号「新」"},"last":{"name":"王莽","event":"23年绿林军攻入长安，新朝灭亡"},
+     "ach":{"title":"王莽改制","desc":"托古改制，改革币制与土地制度，措施脱离实际，加速社会动荡。"},"fun":"西汉末至东汉初，绿林、赤眉等农民起义此起彼伏。"},
+
+    {"id":"donghan","name":"东汉","kind":"unified","start":25,"end":220,"approx":false,"eraId":"qinhan",
+     "founder":{"name":"光武帝刘秀","event":"25年重建汉朝，定都洛阳，史称东汉"},"last":{"name":"汉献帝刘协","event":"220年曹丕代汉称帝，东汉灭亡"},
+     "ach":{"title":"蔡伦改进造纸术","desc":"用树皮、麻头等廉价原料造纸，大大降低书写成本，推动文化传播。"},"fun":"「光武中兴」；班超经营西域；华佗发明麻沸散，张仲景著《伤寒杂病论》。"},
+
+    {"id":"sanguo","name":"三国","kind":"transition","start":220,"end":280,"approx":false,"eraId":"sanguo-jin-nanchao",
+     "founder":{"name":"魏·曹丕 / 蜀·刘备 / 吴·孙权","event":"220年曹丕代汉建魏，221年刘备建蜀，229年孙权称帝建吴"},"last":{"name":"魏元帝曹奂","event":"280年西晋灭吴，三国鼎立局面结束"},
+     "ach":{"title":"三国鼎立","desc":"208年赤壁之战奠定三分天下格局；三国各自发展经济，诸葛亮治蜀休养生息。"},"fun":"关羽「过五关斩六将」；小说《三国演义》的历史原型就是这段时期。"},
+
+    {"id":"xijin","name":"西晋","kind":"unified","start":266,"end":316,"approx":false,"eraId":"sanguo-jin-nanchao",
+     "founder":{"name":"晋武帝司马炎","event":"266年代魏称帝；280年灭吴，结束三国分裂"},"last":{"name":"晋愍帝司马邺","event":"316年被匈奴人刘曜所俘，西晋灭亡"},
+     "ach":{"title":"结束分裂 · 短暂统一","desc":"280年实现短暂统一，但八王之乱后很快灭亡。"},"fun":"「八王之乱」耗尽国力；西晋灭亡后，北方陷入十六国混战。"},
+
+    {"id":"dongjin","name":"东晋","kind":"transition","start":317,"end":420,"approx":false,"eraId":"sanguo-jin-nanchao",
+     "founder":{"name":"晋元帝司马睿","event":"317年建立东晋，定都建康（今南京），与北方十六国对峙"},"last":{"name":"晋恭帝司马德文","event":"420年被刘裕所废，东晋灭亡"},
+     "ach":{"title":"淝水之战与江南开发","desc":"383年谢玄以少胜多击败前秦苻坚，保住南方；北民南迁开发江南。"},"fun":"「风声鹤唳、草木皆兵」出自淝水之战；王羲之《兰亭序》被誉为「天下第一行书」。"},
+
+    {"id":"nanbeichao","name":"南北朝","kind":"transition","start":420,"end":589,"approx":false,"eraId":"sanguo-jin-nanchao",
+     "founder":{"name":"南朝宋武帝刘裕","event":"420年代晋建宋，南朝开始；北方北魏统一"},"last":{"name":"陈后主陈叔宝","event":"589年隋军灭陈，南北朝分裂局面结束"},
+     "ach":{"title":"北魏孝文帝改革","desc":"鲜卑族孝文帝迁都洛阳、改汉姓、说汉语，促进民族大交融。"},"fun":"北朝民歌《木兰辞》家喻户晓；江南手工业、商业迅速发展。"},
+
+    {"id":"sui","name":"隋","kind":"unified","start":581,"end":618,"approx":false,"eraId":"suitang",
+     "founder":{"name":"隋文帝杨坚","event":"581年代北周建隋；589年灭陈，重新统一全国"},"last":{"name":"隋炀帝杨广","event":"618年在江都被部下杀死，隋朝灭亡"},
+     "ach":{"title":"大运河与科举制","desc":"605年起开凿贯通南北的大运河；创立科举制，分科考试选拔官员。"},"fun":"大运河至今仍在通航，是古代世界上最长的运河；科举制沿用了一千三百多年。"},
+
+    {"id":"tang","name":"唐","kind":"unified","start":618,"end":907,"approx":false,"eraId":"suitang",
+     "founder":{"name":"唐高祖李渊","event":"618年建立唐朝，定都长安，开创大唐基业"},"last":{"name":"唐哀帝李柷","event":"907年被朱温废黜，唐朝灭亡"},
+     "ach":{"title":"贞观之治 · 开元盛世","desc":"唐太宗、唐玄宗时期国力鼎盛；唐诗繁荣，中外交流频繁。"},"fun":"玄奘西行取经、鉴真东渡日本；李白、杜甫被誉为「诗仙」「诗圣」。"},
+
+    {"id":"wudai","name":"五代十国","kind":"transition","start":907,"end":960,"approx":false,"eraId":"song-liao-jin-yuan",
+     "founder":{"name":"后梁太祖朱温","event":"907年代唐建后梁，五代开始"},"last":{"name":"后周恭帝","event":"960年赵匡胤陈桥兵变，五代结束、北宋开始"},
+     "ach":{"title":"南方经济继续发展","desc":"中原王朝频繁更迭，南方十国相对安定，经济重心继续南移。"},"fun":"「五代」指中原更迭的后梁、后唐、后晋、后汉、后周；「十国」多位于南方。"},
+
+    {"id":"liao","name":"辽","kind":"ethnic","start":916,"end":1125,"approx":false,"eraId":"song-liao-jin-yuan",
+     "founder":{"name":"辽太祖耶律阿保机","event":"916年建立契丹国（辽），定都上京临潢府"},"last":{"name":"天祚帝耶律延禧","event":"1125年被金军所俘，辽朝灭亡"},
+     "ach":{"title":"南北面官制 · 因俗而治","desc":"契丹族建立；南面官治理汉人、北面官治理契丹人，因地制宜。"},"fun":"契丹仿汉字创制契丹文字；1005年宋辽订立「澶渊之盟」，此后长期和平。"},
+
+    {"id":"beisong","name":"北宋","kind":"unified","start":960,"end":1127,"approx":false,"eraId":"song-liao-jin-yuan",
+     "founder":{"name":"宋太祖赵匡胤","event":"960年陈桥兵变「黄袍加身」建北宋，定都东京（开封）"},"last":{"name":"宋钦宗赵桓","event":"1127年靖康之变，金军攻陷东京，北宋灭亡"},
+     "ach":{"title":"活字印刷术与交子","desc":"毕昇发明活字印刷术；四川地区发行世界最早的纸币「交子」。"},"fun":"「杯酒释兵权」；张择端《清明上河图》再现北宋都城繁华。"},
+
+    {"id":"xixia","name":"西夏","kind":"ethnic","start":1038,"end":1227,"approx":false,"eraId":"song-liao-jin-yuan",
+     "founder":{"name":"元昊","event":"1038年称帝建西夏，定都兴庆（今银川），仿宋设官制"},"last":{"name":"末主李睍","event":"1227年被蒙古军所灭，西夏灭亡"},
+     "ach":{"title":"创制西夏文字","desc":"党项族建立；仿照汉字创制西夏文，建立整套王朝制度。"},"fun":"西夏与宋时战时和；元昊推行「秃发令」等改革，积极学习汉文化。"},
+
+    {"id":"jin","name":"金","kind":"ethnic","start":1115,"end":1234,"approx":false,"eraId":"song-liao-jin-yuan",
+     "founder":{"name":"金太祖完颜阿骨打","event":"1115年建立金朝，定都会宁（今哈尔滨附近）"},"last":{"name":"金哀宗完颜守绪","event":"1234年蔡州城破，金朝灭亡"},
+     "ach":{"title":"猛安谋克制","desc":"女真族建立；兵民合一的组织，平时生产、战时出征。"},"fun":"1125年金灭辽，1127年靖康之变灭北宋；金朝迁都中都（今北京）。"},
+
+    {"id":"nansong","name":"南宋","kind":"unified","start":1127,"end":1279,"approx":false,"eraId":"song-liao-jin-yuan",
+     "founder":{"name":"宋高宗赵构","event":"1127年在应天府即位，后定都临安（今杭州）"},"last":{"name":"宋末帝赵昺","event":"1279年崖山海战，南宋灭亡"},
+     "ach":{"title":"经济重心南移完成","desc":"两宋时期经济重心由北方移到南方；海外贸易兴盛，设市舶司管理。"},"fun":"岳飞「精忠报国」抗金；海上丝绸之路远达东非；南方棉纺织业兴起。"},
+
+    {"id":"yuan","name":"元","kind":"unified-min","start":1271,"end":1368,"approx":false,"eraId":"song-liao-jin-yuan",
+     "founder":{"name":"元世祖忽必烈","event":"1271年建立元朝，定都大都（今北京），1279年统一全国"},"last":{"name":"元顺帝妥懽帖睦尔","event":"1368年明军攻占大都，元朝灭亡（北元退居漠北）"},
+     "ach":{"title":"行省制与宣政院","desc":"蒙古族建立；首创行省制度治理地方，设宣政院管辖西藏，疆域空前辽阔。"},"fun":"元朝是当时世界上疆域最辽阔的国家；马可·波罗来华；「元曲」与杂剧兴盛。"},
+
+    {"id":"ming","name":"明","kind":"unified","start":1368,"end":1644,"approx":false,"eraId":"ming-qing",
+     "founder":{"name":"明太祖朱元璋","event":"1368年建立明朝，定都应天府（今南京），后迁都北京"},"last":{"name":"崇祯帝朱由检","event":"1644年李自成攻入北京，崇祯自缢，明朝灭亡"},
+     "ach":{"title":"郑和下西洋 · 世界航海史上的壮举","desc":"1405—1433年郑和先后七次下西洋，船队规模空前，最远到达非洲东海岸和红海沿岸，堪称世界航海史上的壮举。"},"fun":"《本草纲目》《天工开物》等科技巨著诞生于明代；八股取士束缚了思想。"},
+
+    {"id":"qing","name":"清","kind":"unified-min","start":1644,"end":1912,"approx":false,"eraId":"ming-qing",
+     "founder":{"name":"顺治帝福临","event":"1644年清军入关，定都北京，逐步统一全国（「清」国号为1636年皇太极所定）"},"last":{"name":"宣统帝溥仪","event":"1912年2月12日清帝退位，清朝灭亡，延续两千多年的帝制时代结束"},
+     "ach":{"title":"康乾盛世 · 统一多民族国家","desc":"满族建立；康熙、雍正、乾隆时期国力鼎盛，设军机处强化集权，奠定现代中国版图基础。"},"fun":"1684年设台湾府（郑成功收复台湾）；「闭关锁国」限制对外贸易，埋下近代落后的伏笔；末年闭关自守，落后于世界潮流。"}
+  ],
+  "alts":{
+    "xia":["创制「夏历」","二里头遗址（早期都邑）"],
+    "shang":["盘庚迁殷","青铜铸造技术领先世界"],
+    "xizhou":["宗法制（嫡长子继承）","井田制（土地国有）"],
+    "chunqiu":["齐桓公首霸·尊王攘夷","老子创立道家学派"],
+    "zhanguo":["都江堰（李冰修建）","诸子百家：孟子·韩非·庄子"],
+    "qin":["废分封行郡县","修筑万里长城","秦兵马俑"],
+    "xihan":["文景之治","司马迁《史记》","设太学·独尊儒术"],
+    "xinmang":["托古改制的币制改革","绿林赤眉起义（背景）"],
+    "donghan":["光武中兴","班超经营西域","张仲景《伤寒杂病论》·华佗麻沸散"],
+    "sanguo":["赤壁之战","诸葛亮治蜀","三国各自发展区域经济"],
+    "xijin":["280年灭吴实现统一","八王之乱（转折点）"],
+    "dongjin":["王羲之《兰亭序》","北民南迁·江南开发"],
+    "nanbeichao":["贾思勰《齐民要术》","《木兰辞》等北朝民歌"],
+    "sui":["589年灭陈·统一全国","三省六部制"],
+    "tang":["唐诗繁荣（李白·杜甫）","玄奘西行·鉴真东渡","曲辕犁·筒车"],
+    "wudai":["中原王朝频繁更迭","南方十国经济持续发展"],
+    "beisong":["指南针用于航海","重文轻武国策","《清明上河图》"],
+    "liao":["创制契丹文字","五京制度","澶渊之盟（宋辽和平）"],
+    "xixia":["仿宋建立官制","宋夏榷场贸易"],
+    "jin":["靖康之变灭北宋","女真创制文字","迁都中都（今北京）"],
+    "nansong":["市舶司·海外贸易兴盛","岳飞抗金","南方棉纺织业兴起"],
+    "yuan":["元曲与杂剧（关汉卿）","全国驿道与海运","澎湖巡检司（管辖台湾）"],
+    "ming":["明长城（东起鸭绿江西至嘉峪关）","科技巨著《本草纲目》《天工开物》","戚继光抗倭"],
+    "qing":["军机处（君主专制顶峰）","郑成功收复台湾·1684设台湾府","驻藏大臣·伊犁将军（巩固边疆）"]
+  }
+}</script>
+<script>
+(function(){
+"use strict";
+var $id=function(i){return document.getElementById(i);};
+var data=JSON.parse($id("app-data").textContent);
+var eras=data.eras, dyns=data.dynasties, alts=data.alts||{};
+var KIND_SHORT={"unified":"统一","unified-min":"统一·★","ethnic":"民族政权","transition":"分裂期"};
+
+function yr(n){if(typeof n!=="number")return ""+n;if(n===0)return "公元元年";return n<0?"前"+(-n):""+n;}
+function span(d){var a=d.approx?"约":"";return a+yr(d.start)+"—"+a+yr(d.end);}
+function eraDur(eid){var l=dyns.filter(function(d){return d.eraId===eid;});return Math.abs(l[l.length-1].end-l[0].start)||1;}
+
+/* 时间轴：确定式像素布局（线性时间比例 + 保底宽度，物理上不重叠） */
+var GAP=6, EGAP=14, MAXW=250, TOTAL=2116;
+var allDur = dyns[dyns.length-1].end - dyns[0].start;
+var weights = dyns.map(function(d){ return Math.abs(d.end-d.start)||1; });
+var sumW=0; weights.forEach(function(w){ sumW+=w; });
+var minW = dyns.map(function(d){ return d.name.length>=4 ? 76 : 56; });
+var segTarget = TOTAL - 17*GAP - 6*EGAP; // 段总宽预算
+var ws = weights.map(function(w){ return w/sumW*segTarget; });
+ws = ws.map(function(w,i){ return Math.max(minW[i], Math.min(MAXW, w)); });
+// 加水填充：反复按比例补偿，直到总宽精确等于预算
+for (var k=0;k<80;k++){
+  var s=0; ws.forEach(function(w){ s+=w; });
+  var diff = segTarget - s;
+  if (Math.abs(diff)<0.5) break;
+  var movable=[];
+  ws.forEach(function(w,i){ if (diff>0 ? w<MAXW : w>minW[i]) movable.push(i); });
+  if (!movable.length) break;
+  var totM=0; movable.forEach(function(i){ totM+=ws[i]; });
+  if (!totM) break;
+  ws = ws.map(function(w,i){
+    if (movable.indexOf(i)<0) return w;
+    var d=diff*w/totM;
+    if (diff>0) d=Math.min(d, MAXW-w); else d=Math.max(d, minW[i]-w);
+    return w+d;
+  });
+}
+ws = ws.map(function(w){ return Math.round(w); });
+var s2=0; ws.forEach(function(w){ s2+=w; });
+var resid = segTarget - s2; // 取整残差修正到最宽段
+if (resid!==0){
+  var mxi=0; ws.forEach(function(w,i){ if (ws[i]>ws[mxi]) mxi=i; });
+  ws[mxi]+=resid;
+}
+// 每个时代的列宽 = 段宽和 + 段间距
+var eraW={};
+eras.forEach(function(e){
+  var sum=0, n=0;
+  dyns.forEach(function(d,i){ if (d.eraId===e.id){ sum+=ws[i]; n++; } });
+  eraW[e.id] = sum + GAP*(n-1);
+});
+// 时代标签行（宽度与下方列一一对齐）
+var lblRow=document.createElement("div"); lblRow.className="tl-labels";
+eras.forEach(function(e){
+  var L=document.createElement("div"); L.className="era-label";
+  L.style.width=eraW[e.id]+"px";
+  L.innerHTML=e.name+'<span class="sp">'+e.span+'</span>';
+  lblRow.appendChild(L);
+});
+$id("timeline").appendChild(lblRow);
+// 色块行（每个时代一个固定宽列，段按算好的像素宽度排）
+var segRow=document.createElement("div"); segRow.className="tl-segs";
+var cur=null;
+dyns.forEach(function(d,i){
+  if (!cur || cur.dataset.era!==d.eraId){
+    cur=document.createElement("div"); cur.className="era"; cur.dataset.era=d.eraId;
+    cur.style.width=eraW[d.eraId]+"px";
+    segRow.appendChild(cur);
+  }
+  var s=document.createElement("div"); s.className="seg seg-"+d.kind;
+  s.style.width=ws[i]+"px";
+  s.innerHTML='<span class="nm">'+d.name+(d.kind==="unified-min"?'<span class="star">★</span>':'')+'</span>';
+  cur.appendChild(s);
+});
+$id("timeline").appendChild(segRow);
+
+/* 成就表 */
+var grid=$id("achGrid");
+dyns.forEach(function(d){
+  var it=document.createElement("div"); it.className="ach-item k-"+d.kind;
+  var altTxt=alts[d.id]?alts[d.id].slice(0,2).join(" · "):"";
+  it.innerHTML=
+    '<div class="it-line1"><span class="nm">'+d.name+'</span><span class="yr">'+span(d)+'</span><span class="ac">'+d.ach.title+'</span></div>'+
+    '<div class="it-line2">'+altTxt+'</div>';
+  grid.appendChild(it);
+});
+
+/* 时代特征 */
+var fl=$id("featList");
+["一","二","三","四","五","六","七"].forEach(function(cn,i){
+  var e=eras[i];
+  var it=document.createElement("div"); it.className="feat-item";
+  it.innerHTML=
+    '<div class="feat-head"><span class="feat-idx">'+cn+'</span><span class="feat-name">'+e.name+'</span><span class="feat-span">'+e.span+'</span></div>'+
+    '<div class="feat-feature">'+e.feature+'</div>'+
+    '<div class="feat-detail">'+e.detail+'</div>';
+  fl.appendChild(it);
+});
+})();
+</script>
+</body>
+</html>
